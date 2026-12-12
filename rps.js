@@ -1,13 +1,21 @@
-// Create variable to hold computer choice named "computer", The value is stored as a Integer from 0 to 2
-let computer = 0
-// Create array variable named "choice" varible with "rock", "paper", "scissors". in the that order as items
-const choice = ["rock", "paper", "scissors"]
-// Create function named getComputerChoice to generate and return a random interger between 0 and 2 "computer"
+// Create variable to hold computer choice named "computer", the value will be a string
+let computer = ""
+
+//Create varible to hold player choice named "human", the value is stored as a string
+let human = ""
+
+// Create function named getComputerChoice to generate and return a random interger between 0 and 2.
+// The function the returns a value using the random integer as a index for "choice" array.
 function getComputerChoice() {
     const randomint = Math.floor(Math.random()*3) + 0
-    return randomint
+    const choice = ["rock", "paper", "scissors"]
+    return choice[randomint]
 }
-// The value generated from getComputerChoice gets stored in computer and used as an index number for "choice"
+
+// The value generated from getComputerChoice gets stored in computer for usage later
 computer = getComputerChoice()
-// Test step "getComputerChoice" function
-// console.log(computer)
+
+console.log(computer) // Test step "getComputerChoice" function (Status: Working as intended)
+
+// Create a function named "getHumanChoice" that prompts the player for a string of "rock", "paper", or "scissors"
+//the string converts string to lower case to make choice case-insensetive
