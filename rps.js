@@ -45,10 +45,10 @@ function playRound(computerChoice, humanChoice) {
         case "rock":
             if (humanChoice == "paper") {
                 console.log(`Match: Human, ${humanChoice} beats ${computerChoice}!`);
-                humanscore++;
+                return true    //humanscore++;
             } else if (humanChoice == "scissors") {
                 console.log(`Match: Computer, ${computerChoice} beats ${humanChoice}!`);
-                computerscore++;
+                return false    //computerscore++;
             } else {
                 console.log(`Match: Tie, ${computerChoice} vs. ${humanChoice}`);
             }
@@ -57,10 +57,10 @@ function playRound(computerChoice, humanChoice) {
         case "paper":
             if (humanChoice == "scissors") {
                 console.log(`Match: Human, ${humanChoice} beats ${computerChoice}!`);
-                humanscore++;
+                return true    //humanscore++;
             } else if (humanChoice == "rock") {
                 console.log(`Match: Computer, ${computerChoice} beats ${humanChoice}!`);
-                computerscore++;
+                return false    //computerscore++;
             } else {
                 console.log(`Match: Tie, ${computerChoice} vs. ${humanChoice}`);
             }
@@ -69,10 +69,10 @@ function playRound(computerChoice, humanChoice) {
         case "scissors":
             if (humanChoice == "rock") {
                 console.log(`Match: Human, ${humanChoice} beats ${computerChoice}!`);
-                humanscore++;
+                return true    //humanscore++;
             } else if (humanChoice == "paper") {
                 console.log(`Match: Computer, ${computerChoice} beats ${humanChoice}!`);
-                computerscore++;
+                return false    //computerscore++;
             } else {
                 console.log(`Match: Tie, ${computerChoice} vs. ${humanChoice}`);
             }
@@ -107,12 +107,26 @@ function playGame() {
     let computerscore = 0
     
     for (i = 1; i < 6; i++){
-        console.log(`Round: ${i}`)
-        let {human, computer} = getChoices()
-        playRound(computer,human)
-    }
-    if (humanscore == computerscore) {
-        alert("Game tied")
+        console.log(`Round: ${i}`);
+        let {human, computer} = getChoices();
+        let scoring = playRound(computer,human);
+
+        switch (scoring) {
+            case true:
+                humanscore++;
+                break;
+            case false:
+                computerscore++;
+                break;
+            default:
+                break;
+        };
+        alert(`human: ${humanscore} | computer: ${computerscore}`)
+    };
+
+    if (humanscore === computerscore) {
+        alert("Game tied");
+        return;
     }
     else {
         (humanscore > computerscore) ? alert("Congrats!! you win!!") : alert("Computer wins.");
