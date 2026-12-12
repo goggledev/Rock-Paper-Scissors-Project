@@ -44,37 +44,37 @@ function playRound(computerChoice, humanChoice) {
     switch (computerChoice) {
         case "rock":
             if (humanChoice == "paper") {
-                console.log(`You win! ${humanChoice} beats ${computerChoice}!`);
+                console.log(`Match: Human, ${humanChoice} beats ${computerChoice}!`);
                 humanscore++;
             } else if (humanChoice == "scissors") {
-                console.log(`You lose... ${computerChoice} beats ${humanChoice}!`);
+                console.log(`Match: Computer, ${computerChoice} beats ${humanChoice}!`);
                 computerscore++;
             } else {
-                console.log(`It was a tie ${computerChoice} vs. ${humanChoice}`);
+                console.log(`Match: Tie, ${computerChoice} vs. ${humanChoice}`);
             }
             break;
         
         case "paper":
             if (humanChoice == "scissors") {
-                console.log(`You win! ${humanChoice} beats ${computerChoice}!`);
+                console.log(`Match: Human, ${humanChoice} beats ${computerChoice}!`);
                 humanscore++;
             } else if (humanChoice == "rock") {
-                console.log(`You lose... ${computerChoice} beats ${humanChoice}!`);
+                console.log(`Match: Computer, ${computerChoice} beats ${humanChoice}!`);
                 computerscore++;
             } else {
-                console.log(`It was a tie ${computerChoice} vs. ${humanChoice}`);
+                console.log(`Match: Tie, ${computerChoice} vs. ${humanChoice}`);
             }
             break;
 
         case "scissors":
             if (humanChoice == "rock") {
-                console.log(`You win! ${humanChoice} beats ${computerChoice}!`);
+                console.log(`Match: Human, ${humanChoice} beats ${computerChoice}!`);
                 humanscore++;
             } else if (humanChoice == "paper") {
-                console.log(`You lose... ${computerChoice} beats ${humanChoice}!`);
+                console.log(`Match: Computer, ${computerChoice} beats ${humanChoice}!`);
                 computerscore++;
             } else {
-                console.log(`It was a tie ${computerChoice} vs. ${humanChoice}`);
+                console.log(`Match: Tie, ${computerChoice} vs. ${humanChoice}`);
             }
             break;
     
@@ -102,3 +102,21 @@ function getChoices() {
     return {human, computer};
 }
 
+function playGame() {
+    let humanscore = 0
+    let computerscore = 0
+    
+    for (i = 1; i < 6; i++){
+        console.log(`Round: ${i}`)
+        let {human, computer} = getChoices()
+        playRound(computer,human)
+    }
+    if (humanscore == computerscore) {
+        alert("Game tied")
+    }
+    else {
+        (humanscore > computerscore) ? alert("Congrats!! you win!!") : alert("Computer wins.");
+    }
+}
+
+playGame()
