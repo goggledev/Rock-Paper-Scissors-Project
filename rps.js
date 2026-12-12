@@ -1,15 +1,15 @@
 // Create variable to hold computer choice named "computer", the value will be a string
 //used for testing
-let computer = "";
+//let computer = "";
 
 //Create varible to hold player choice named "human", the value is stored as a string
 //used for testing
-let human = "";
+//let human = "";
 
 //Create two varibles for scores named "humanscore" and "computerscore" to hold points and intergers.
 // moved into "playGame" function.
-let humanscore = 0;
-let computerscore = 0;
+//let humanscore = 0;
+//let computerscore = 0;
 
 // Create function named getComputerChoice to generate and return a random interger between 0 and 2.
 // The function the returns a value using the random integer as a index for "choice" array.
@@ -95,3 +95,10 @@ function playRound(computerChoice, humanChoice) {
 //move scores inside function to eliminate them as Globals
 //announce rounds (Round: 1, Round: 2, ...Round:n)
 //print out score after every round(?)
+
+function getChoices() {
+    const human = getHumanChoice();
+    const computer = getComputerChoice();
+    return {human, computer};
+}
+
