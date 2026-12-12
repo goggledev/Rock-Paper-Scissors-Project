@@ -12,7 +12,7 @@
 //let computerscore = 0;
 
 // Create function named getComputerChoice to generate and return a random interger between 0 and 2.
-// The function the returns a value using the random integer as a index for "choice" array.
+// the random int is then use as an index for the choice array and the indexed string is returned. 
 function getComputerChoice() {
     const randomint = Math.floor(Math.random()*3) + 0
     const choice = ["rock", "paper", "scissors"]
@@ -25,7 +25,9 @@ function getComputerChoice() {
 // console.log(computer) // (Status: Working as intended)
 
 // Create a function named "getHumanChoice" that prompts the player for a string of "rock", "paper", or "scissors"
-//the string converts string to lower case to make choice case-insensetive
+// the string converts string to lower case to make choice case-insensetive
+// (As a side note I code add more like something that tries to match the input string to the closet on the list.
+//but i'm not that far along in my javascript lessons here. )
 
 function getHumanChoice() {
     let choice = window.prompt("rock, paper, or scissors?")
@@ -40,6 +42,8 @@ function getHumanChoice() {
 //it should take both "computer" and "human" as paramaters.
 //Function Logic: will the computer choice as a case and weigh player choice against it using if/else withn case tree.
 //the outcome of the rock paper scissors match is scored
+//Round winner and conditions are sent to console.
+//Score is return as true(player) or false(computer) or nothing(tie)
 function playRound(computerChoice, humanChoice) {
     switch (computerChoice) {
         case "rock":
@@ -84,9 +88,11 @@ function playRound(computerChoice, humanChoice) {
     
 };
 
+//Used for testing
 //computer = getComputerChoice();
 //human = getHumanChoice();
 //playRound(computer,human);
+
 //step 5 Status : Working as intended
 
 //Step 6: Create function (playGame) to play a game of 5 rounds.
@@ -96,12 +102,25 @@ function playRound(computerChoice, humanChoice) {
 //announce rounds (Round: 1, Round: 2, ...Round:n)
 //print out score after every round(?)
 
+//Function logic:
+//function is used to get both player and computer choices at the same time on call.
+//choices are packaged in an single object to be unpacked by playGame().
 function getChoices() {
     const human = getHumanChoice();
     const computer = getComputerChoice();
     return {human, computer};
 }
 
+//Function Logic:
+// score variables are initailized.
+// a for loop prints the current round.
+// object created in from getChoices is unpacked and used for playRound().
+// score(Player wins: True or Computer wins: False) are place is a varible (scoring) to be evalutated.
+// depending on scoring being True or False. The switch function adds 1 point to player if true or computer if false.
+// if no value is returned it skips to the empty default.
+// Current score is shown in an alert window at the end of each round.
+// after 5 rounds, the winner is evaluted and annouced via alert.
+// As a side note the scoring should have been split off into it's own function. i was only saved due to my privous experience with python
 function playGame() {
     let humanscore = 0
     let computerscore = 0
