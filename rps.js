@@ -1,10 +1,13 @@
 // Create variable to hold computer choice named "computer", the value will be a string
+//used for testing
 let computer = "";
 
 //Create varible to hold player choice named "human", the value is stored as a string
+//used for testing
 let human = "";
 
 //Create two varibles for scores named "humanscore" and "computerscore" to hold points and intergers.
+// moved into "playGame" function.
 let humanscore = 0;
 let computerscore = 0;
 
@@ -19,7 +22,7 @@ function getComputerChoice() {
 // The value generated from getComputerChoice gets stored in computer for usage later
 //computer = getComputerChoice();
 
-// console.log(computer) // Test step "getComputerChoice" function (Status: Working as intended)
+// console.log(computer) // (Status: Working as intended)
 
 // Create a function named "getHumanChoice" that prompts the player for a string of "rock", "paper", or "scissors"
 //the string converts string to lower case to make choice case-insensetive
@@ -30,8 +33,8 @@ function getHumanChoice() {
     return choice
 };
 
-//human = getHumanChoice()
-//console.log(human)// test status: Working as intended
+//human = getHumanChoice();
+//console.log(human) //  Status: Working as intended
 
 //Create function named "playRound" as the main game the function.
 //it should take both "computer" and "human" as paramaters.
@@ -79,8 +82,16 @@ function playRound(computerChoice, humanChoice) {
             break;
     }
     
-}
+};
 
-computer = getComputerChoice();
-human = getHumanChoice();
-playRound(computer,human)
+//computer = getComputerChoice();
+//human = getHumanChoice();
+//playRound(computer,human);
+//step 5 Status : Working as intended
+
+//Step 6: Create function (playGame) to play a game of 5 rounds.
+//create funtion to generate and return choices to keep varibales "unlocked"
+//Create loop inside "playGame" to run 5 times for 5 matches while keeping score.
+//move scores inside function to eliminate them as Globals
+//announce rounds (Round: 1, Round: 2, ...Round:n)
+//print out score after every round(?)
