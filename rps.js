@@ -33,4 +33,7 @@ function getHumanChoice() {
 //human = getHumanChoice()
 //console.log(human)// test status: Working as intended
 
-//
+//Create function named "playRound" as the main game the function.
+//it should take both "computer" and "human" as paramaters.
+//Function Logic: will the computer choice as a case and weigh player choice against it using if's withn case tree.
+//the outcome of the rock paper scissors match is scored
